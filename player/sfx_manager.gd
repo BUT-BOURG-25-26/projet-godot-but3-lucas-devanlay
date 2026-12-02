@@ -4,9 +4,10 @@ var respawnSFX : AudioStreamPlayer
 var dashSFX : AudioStreamPlayer
 var jumpSFX : AudioStreamPlayer
 var berryCollectSFX : AudioStreamPlayer
+var theoSFX : AudioStreamPlayer
 var refillGem_01_SFX : AudioStreamPlayer
 var refillGem_02_SFX : AudioStreamPlayer
-var theoSFX : AudioStreamPlayer
+var refillGem_03_SFX : AudioStreamPlayer
 var dirtBreakLongSFX : AudioStreamPlayer
 var dirtBreakShortSFX : AudioStreamPlayer
 var springSFX : AudioStreamPlayer
@@ -19,6 +20,7 @@ func _ready() -> void:
 	berryCollectSFX = $berryCollect
 	refillGem_01_SFX = $refillGem_01
 	refillGem_02_SFX = $refillGem_02
+	refillGem_03_SFX = $refillGem_03
 	theoSFX = $theo
 	dirtBreakLongSFX = $dirtBreakingLong
 	dirtBreakShortSFX = $dirtBreakingShort
@@ -39,15 +41,18 @@ func playDashSFX():
 	
 func playBerryCollectSFX():
 	berryCollectSFX.play(0)
-	
-func playRefillGemSFX():
-	if(randf_range(0,1) >= 0.5):
-		refillGem_01_SFX.play(0)
-	else:
-		refillGem_02_SFX.play(0)
 
 func playTheoSFX():
 	theoSFX.play(0)
+	
+func playRefillGemSFX():
+	var randomeFloat : float = randf_range(0,3)
+	if( randomeFloat < 1 ):
+		refillGem_01_SFX.play(0)
+	elif( randomeFloat < 2 ):
+		refillGem_02_SFX.play(0)
+	else:
+		refillGem_03_SFX.play(0)
 
 func playDirtBreakLongSFX():
 	dirtBreakLongSFX.play(0)
