@@ -30,6 +30,7 @@ func generateNext(newdifficulty : int):
 	addGroundTile(pregeneratedTileNumber)
 	addObstacles(pregeneratedTileNumber)
 	addCollectibles(pregeneratedTileNumber)
+	addInteractables(pregeneratedTileNumber)
 
 func preGenerateTerraine():
 	addGroundTile(-1)
@@ -148,10 +149,10 @@ func addBoxes(placement : int =0,double : bool =false,  interiorPlacement : int 
 		box = imports.getDirtBoxe()
 	if(box is LongBaseBox):
 		limitX = randf_range(-13,13)
-		limitZ = 40/(interiorPlacement+1)
+		limitZ = 40.0/(interiorPlacement+1)
 	else:
 		limitX  = randf_range(-13,13)
-		limitZ = 40/(interiorPlacement+1)
+		limitZ = 40.0/(interiorPlacement+1)
 	add_child.call_deferred(box)
 	await box.ready
 	box.global_position.y = box.getSize()/2

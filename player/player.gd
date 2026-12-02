@@ -12,18 +12,14 @@ var dashTimer : Timer
 var dashing : bool = false
 @export var deathVFXScene : PackedScene
 var model : PlayerModel
-var respawnSFX : AudioStreamPlayer
-var dashSFX : AudioStreamPlayer
-var jumpSFX : AudioStreamPlayer
 var SwipeDectector : SwipeDetector
+@export var sfxManager : SFXManager
 
 func _ready() -> void:
 	gameManager = get_tree().get_first_node_in_group("gameManager")
 	setUpVFX()
 	model = $playerModel
-	respawnSFX= $respawn
-	dashSFX = $dash
-	jumpSFX = $jump
+	sfxManager = $SFXManager
 	dashTimer = $dashTimer
 	model.setHairToRed()
 	SwipeDectector = get_node_or_null("SwipeDetector")
@@ -39,7 +35,7 @@ func _physics_process(delta: float) -> void:
 		if(is_on_floor()):
 			velocity.y += getInputUp()*40
 			if(velocity.y>5):
-				jumpSFX.play()
+				sfxManager.playJumpSFX()
 		velocity.x = (-(getInputLeft()) + (getInputRight()))*20
 		if(canDash && getDashInput()):
 			dash()
@@ -56,7 +52,6 @@ func _physics_process(delta: float) -> void:
 		if(global_position.z>-0.1 and global_position.z<0.1):
 			global_position.z = 0
 
-
 func _process(delta: float) -> void:
 	if(turningAround):
 		turnAround()
@@ -64,7 +59,7 @@ func _process(delta: float) -> void:
 		refillDash()
 
 func speedUpRunning():
-	var model = $playerModel
+	model = $playerModel
 	model.speedUpRun()
 	
 func resetPlayer():
@@ -76,7 +71,7 @@ func resetPlayer():
 	dashing = false
 	canDash = true
 	setUpVFX()
-	respawnSFX.play(0)
+	sfxManager.playRespawnSFX()
 	rotate_y(PI)
 	model.show()
 	
@@ -138,7 +133,7 @@ func turnAround()->void:
 func dash()->void:
 	canDash = false
 	dashing = true
-	dashSFX.play()
+	sfxManager.playDashSFX()
 	model.setHairToBlue()
 	velocity.z = -dashStrength
 	velocity.y = 0

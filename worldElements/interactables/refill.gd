@@ -3,7 +3,8 @@ extends Interactable
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	super()
+	animationToPlay = "rotation"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -11,8 +12,8 @@ func _process(delta: float) -> void:
 
 func actOnCollision(body: Node3D)-> void:
 	if(body is Player):
-		print("colison with crystral")
 		body.refillDash()
+		body.sfxManager.playRefillGemSFX()
 		hide()
 		queue_free()
 	elif(body is Spike):

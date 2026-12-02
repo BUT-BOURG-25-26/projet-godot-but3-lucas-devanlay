@@ -4,11 +4,20 @@
 [ext_resource type="Script" uid="uid://cj0mnefx753nv" path="res://player/player.gd" id="2_rkbax"]
 [ext_resource type="PackedScene" uid="uid://dwty00g5f63fw" path="res://player/deathVFX.tscn" id="3_g1dw6"]
 [ext_resource type="AudioStream" uid="uid://chpajehsocw85" path="res://ressources/Audio/sfx/respawnSFX.wav" id="4_yw30f"]
+[ext_resource type="Script" uid="uid://2mqrbjbb6j2u" path="res://player/sfx_manager.gd" id="5_hg6s5"]
 [ext_resource type="AudioStream" uid="uid://bxjn2gsivbu6q" path="res://ressources/Audio/sfx/dashSFX.mp3" id="5_qjkh3"]
 [ext_resource type="AudioStream" uid="uid://dbp8shaoka8g" path="res://ressources/Audio/sfx/jump.wav" id="6_g6k8r"]
 [ext_resource type="Script" uid="uid://dcyai7lkqm38i" path="res://player/swipeDetector.gd" id="7_boad6"]
+[ext_resource type="AudioStream" uid="uid://bnr3uiyf8gh5i" path="res://ressources/Audio/sfx/celesteStrawberryCollect.mp3" id="8_rgyib"]
+[ext_resource type="AudioStream" uid="uid://bbb8442nrioj0" path="res://ressources/Audio/sfx/diamond_touch_01.wav" id="10_8t03j"]
+[ext_resource type="AudioStream" uid="uid://652qrjgpvacf" path="res://ressources/Audio/sfx/yolo.mp3" id="11_2ieo8"]
+[ext_resource type="AudioStream" uid="uid://g3rpodkxps0r" path="res://ressources/Audio/sfx/wallbreak_stone.wav" id="12_ebec5"]
+[ext_resource type="AudioStream" uid="uid://dufgnaoslx076" path="res://ressources/Audio/sfx/wallbreakDirt.mp3" id="13_yllr7"]
+[ext_resource type="AudioStream" uid="uid://dda7b0iectovl" path="res://ressources/Audio/sfx/spring.wav" id="14_kb6p2"]
+[ext_resource type="AudioStream" uid="uid://bhly6gb2u1qin" path="res://ressources/Audio/sfx/diamond_touch_02.wav" id="15_wodsf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
+height = 1.3405762
 
 [node name="player" type="CharacterBody3D" unique_id=1173874630 groups=["player"]]
 collision_mask = 3
@@ -18,24 +27,48 @@ deathVFXScene = ExtResource("3_g1dw6")
 [node name="playerModel" parent="." unique_id=679789831 instance=ExtResource("2_g1dw6")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1406706338]
-transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0.208369, 2.0421, -0.0659109)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.208369, 1.823472, -0.0659109)
 shape = SubResource("CapsuleShape3D_rkbax")
 
 [node name="DeathVfx" parent="." unique_id=1705908605 instance=ExtResource("3_g1dw6")]
-
-[node name="respawn" type="AudioStreamPlayer" parent="." unique_id=1030126160]
-stream = ExtResource("4_yw30f")
-volume_db = -4.0
-
-[node name="dash" type="AudioStreamPlayer" parent="." unique_id=2092020734]
-stream = ExtResource("5_qjkh3")
-
-[node name="jump" type="AudioStreamPlayer" parent="." unique_id=429434150]
-stream = ExtResource("6_g6k8r")
 
 [node name="SwipeDetector" type="Node3D" parent="." unique_id=1716579742]
 script = ExtResource("7_boad6")
 
 [node name="dashTimer" type="Timer" parent="." unique_id=1432884704]
+
+[node name="SFXManager" type="Node" parent="." unique_id=352563693]
+script = ExtResource("5_hg6s5")
+
+[node name="berryCollect" type="AudioStreamPlayer" parent="SFXManager" unique_id=667542345]
+stream = ExtResource("8_rgyib")
+
+[node name="theo" type="AudioStreamPlayer" parent="SFXManager" unique_id=1607158584]
+stream = ExtResource("11_2ieo8")
+
+[node name="jump" type="AudioStreamPlayer" parent="SFXManager" unique_id=429434150]
+stream = ExtResource("6_g6k8r")
+
+[node name="dash" type="AudioStreamPlayer" parent="SFXManager" unique_id=2092020734]
+stream = ExtResource("5_qjkh3")
+
+[node name="respawn" type="AudioStreamPlayer" parent="SFXManager" unique_id=1030126160]
+stream = ExtResource("4_yw30f")
+volume_db = -4.0
+
+[node name="refillGem_01" type="AudioStreamPlayer" parent="SFXManager" unique_id=1313946561]
+stream = ExtResource("10_8t03j")
+
+[node name="refillGem_02" type="AudioStreamPlayer" parent="SFXManager" unique_id=2100004972]
+stream = ExtResource("15_wodsf")
+
+[node name="dirtBreakingLong" type="AudioStreamPlayer" parent="SFXManager" unique_id=1491975863]
+stream = ExtResource("12_ebec5")
+
+[node name="dirtBreakingShort" type="AudioStreamPlayer" parent="SFXManager" unique_id=1905246929]
+stream = ExtResource("13_yllr7")
+
+[node name="spring" type="AudioStreamPlayer" parent="SFXManager" unique_id=267415445]
+stream = ExtResource("14_kb6p2")
 
 [connection signal="timeout" from="dashTimer" to="." method="_on_dash_timer_timeout"]

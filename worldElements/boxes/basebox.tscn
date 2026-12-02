@@ -1,11 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://b5vjlu8vqlssn"]
+[gd_scene format=3 uid="uid://b5vjlu8vqlssn"]
 
 [ext_resource type="Script" uid="uid://bw58wuf6j8mr6" path="res://worldElements/boxes/baseBox.gd" id="1_6afeh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cr83e"]
 size = Vector3(1.09521, 1.11414, 1)
 
-[node name="BaseBox" type="RigidBody3D" groups=["obstacle"]]
+[node name="BaseBox" type="RigidBody3D" unique_id=562971478 groups=["obstacle"]]
 collision_layer = 2
 collision_mask = 3
 axis_lock_linear_x = true
@@ -17,13 +17,13 @@ axis_lock_angular_z = true
 mass = 20.0
 script = ExtResource("1_6afeh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1984038340]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 shape = SubResource("BoxShape3D_cr83e")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=539375606]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1278546224]
 transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
 shape = SubResource("BoxShape3D_cr83e")
 
