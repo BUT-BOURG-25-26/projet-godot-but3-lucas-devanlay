@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://0jhci6oqaxfb"]
+[gd_scene format=3 uid="uid://0jhci6oqaxfb"]
 
 [ext_resource type="Script" uid="uid://c5chyokl55n84" path="res://worldElements/WorldManager.gd" id="1_iit2x"]
 [ext_resource type="PackedScene" uid="uid://brur4bcgca3ya" path="res://worldElements/groundTiles/ground.tscn" id="2_4cbjq"]
@@ -15,17 +15,18 @@
 [ext_resource type="PackedScene" uid="uid://k68p5tucgmgv" path="res://worldElements/boxes/longs/longConcreteBox.tscn" id="10_gq22w"]
 [ext_resource type="PackedScene" uid="uid://bm424mv3e4bjl" path="res://worldElements/premadeObstacleSet/set3.tscn" id="11_gq22w"]
 [ext_resource type="PackedScene" uid="uid://c4uh1bwexfcf2" path="res://worldElements/premadeObstacleSet/set4.tscn" id="12_lcviq"]
+[ext_resource type="PackedScene" uid="uid://iw6hivpbxstv" path="res://worldElements/interactables/refillGem.tscn" id="12_nostw"]
 [ext_resource type="PackedScene" uid="uid://dlk6kitbub5q3" path="res://worldElements/premadeObstacleSet/set5.tscn" id="13_or14a"]
 [ext_resource type="AudioStream" uid="uid://dufgnaoslx076" path="res://ressources/Audio/sfx/wallbreakDirt.mp3" id="17_or14a"]
 [ext_resource type="AudioStream" uid="uid://g3rpodkxps0r" path="res://ressources/Audio/sfx/wallbreak_stone.wav" id="18_7ibj4"]
 
-[node name="WorldManager" type="Node3D"]
+[node name="WorldManager" type="Node3D" unique_id=2113358586]
 script = ExtResource("1_iit2x")
 
-[node name="worldGeneration" type="Node3D" parent="."]
+[node name="worldGeneration" type="Node3D" parent="." unique_id=1147114207]
 script = ExtResource("8_w6hea")
 
-[node name="worldElementsImports" type="Node3D" parent="worldGeneration"]
+[node name="worldElementsImports" type="Node3D" parent="worldGeneration" unique_id=1560391349]
 script = ExtResource("8_nxsld")
 groundTileScene = ExtResource("2_4cbjq")
 dirtBoxScene = ExtResource("3_1xntr")
@@ -35,17 +36,18 @@ strawberryScene = ExtResource("4_a2qwj")
 theoScene = ExtResource("9_lcviq")
 spikeBallScene = ExtResource("6_qs2m5")
 longConcreteBoxScene = ExtResource("10_gq22w")
+refillScene = ExtResource("12_nostw")
 set1 = ExtResource("9_jlwf5")
 set2 = ExtResource("10_c5f7f")
 set3 = ExtResource("11_gq22w")
 set4 = ExtResource("12_lcviq")
 set5 = ExtResource("13_or14a")
 
-[node name="breakingSoundDirt" type="AudioStreamPlayer3D" parent="worldGeneration"]
+[node name="breakingSoundDirt" type="AudioStreamPlayer3D" parent="worldGeneration" unique_id=1656304201]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 stream = ExtResource("17_or14a")
 attenuation_model = 3
 
-[node name="breakingSoundLongDirt" type="AudioStreamPlayer3D" parent="worldGeneration"]
+[node name="breakingSoundLongDirt" type="AudioStreamPlayer3D" parent="worldGeneration" unique_id=399457940]
 stream = ExtResource("18_7ibj4")
 attenuation_model = 3

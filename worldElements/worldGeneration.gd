@@ -4,13 +4,15 @@ extends Node3D
 var  worldManager : WorldManager
 var tileSize : int
 var groundTiles : Array[MeshInstance3D]
-var strawberryList : Array[Bonus]
+var bonusList : Array[Bonus]
+var interactableList : Array[Interactable]
 
 var global_difficulty : float =0 #same as gameSpeed from WorldManager
 @export var pregeneratedTileNumber : int = 20
 var imports : Imports
 @export var strawberrySpawnChance : int = 80
-		
+@export var refillSpawnChance : int = 90
+
 func _ready() -> void:
 	imports = $worldElementsImports
 	worldManager = $".."
@@ -20,7 +22,7 @@ func _ready() -> void:
 		if(childrens[i] is MeshInstance3D):
 			groundTiles.append(childrens[i])
 		elif(childrens[i] is Strawberry):
-			strawberryList.append(childrens[i])
+			bonusList.append(childrens[i])
 	preGenerateTerraine()
 
 func generateNext(newdifficulty : int):
@@ -48,6 +50,7 @@ func preGenerateTerraine():
 			addGroundTile(i)
 			addObstacles(i)
 			addCollectibles(i)
+			addInteractables(i)
 		
 	global_difficulty = 1
 
@@ -169,13 +172,32 @@ func addCollectibles(placement : int =0):
 		limitY = randf_range(1,11)
 	else:
 		return
-	strawberryList.append(bonus)
+	bonusList.append(bonus)
 	add_child.call_deferred(bonus)
 	await bonus.ready
 	
 	bonus.global_position.y = limitY
 	bonus.global_position.z = -placement*tileSize+limitZ
 	bonus.global_position.x = limitX
+	
+func addInteractables(placement : int =0):
+	var success : int = randi_range(global_difficulty,100)
+	var interactible : Interactable
+	var limitY : float
+	var limitX : float = randf_range(-14,14)
+	var limitZ : float = randf_range(-20,20)
+	if(success>=refillSpawnChance):
+		interactible = imports.getRefill()
+		limitY = randf_range(1,11)
+	else:
+		return
+	interactableList.append(interactible)
+	add_child.call_deferred(interactible)
+	await interactible.ready
+	
+	interactible.global_position.y = limitY
+	interactible.global_position.z = -placement*tileSize+limitZ
+	interactible.global_position.x = limitX
 	
 func deleteElementsOutideView():
 	if(!groundTiles.is_empty()):
@@ -185,25 +207,34 @@ func deleteElementsOutideView():
 				groundTiles.pop_front()			
 		else:
 			groundTiles.pop_front()		
-	if(!strawberryList.is_empty()):
-		if(is_instance_valid(strawberryList[0])):
-			if(strawberryList[0].global_position.z>tileSize):
-				strawberryList[0].queue_free()
-				strawberryList.pop_front()
+	if(!bonusList.is_empty()):
+		if(is_instance_valid(bonusList[0])):
+			if(bonusList[0].global_position.z>tileSize):
+				bonusList[0].queue_free()
+				bonusList.pop_front()
+	if(!interactableList.is_empty()):
+		if(is_instance_valid(interactableList[0])):
+			if(interactableList[0].global_position.z>tileSize):
+				interactableList[0].queue_free()
+				interactableList.pop_front()
 		else:
-			strawberryList.pop_front()
+			interactableList.pop_front()
 
 func clearAll():
 	for i in range(len(groundTiles)):
 		if(is_instance_valid(groundTiles[i])):
 			groundTiles[i].queue_free()
-	for i in range(len(strawberryList)):
-		if(is_instance_valid(strawberryList[i])):
-			strawberryList[i].queue_free()
+	for i in range(len(bonusList)):
+		if(is_instance_valid(bonusList[i])):
+			bonusList[i].queue_free()
+	for i in range(len(interactableList)):
+		if(is_instance_valid(interactableList[i])):
+			interactableList[i].queue_free() 
 	var childrens : Array[Node] = get_children()
 	for i in range(len(childrens)):
 		if(childrens[i] is not Imports and childrens[i] is not AudioStreamPlayer3D):
 			childrens[i].queue_free()
 	
-	groundTiles.clear()	
-	strawberryList.clear()
+	groundTiles.clear()
+	bonusList.clear()
+	interactableList.clear()

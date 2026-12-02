@@ -1,61 +1,76 @@
-[gd_scene load_steps=2 format=3 uid="uid://bantck382n5g2"]
+[gd_scene format=3 uid="uid://bantck382n5g2"]
 
+[ext_resource type="PackedScene" uid="uid://iw6hivpbxstv" path="res://worldElements/interactables/refillGem.tscn" id="1_o2fpt"]
 [ext_resource type="PackedScene" uid="uid://bphngn78xk3k" path="res://worldElements/boxes/dirtBox.tscn" id="2_kxap6"]
 
-[node name="Set" type="Node3D"]
+[node name="Set" type="Node3D" unique_id=1390922758]
 
-[node name="DirtBox9" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+[node name="refill_gem2" parent="." unique_id=618097114 instance=ExtResource("1_o2fpt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.223601, 3.5919333, 24.317883)
+
+[node name="DirtBox9" parent="." unique_id=1775385312 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7593713, 2.5, 0)
 mass = 1.0
 
-[node name="DirtBox10" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 2.5, 0)
+[node name="DirtBox10" parent="." unique_id=1410724652 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.064039, 2.5, 0)
 mass = 1.0
 
-[node name="DirtBox11" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2.5, 0)
+[node name="DirtBox11" parent="." unique_id=875741310 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.03159, 2.5, 0)
 mass = 1.0
 
-[node name="DirtBox18" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 7.3, 0)
+[node name="DirtBox18" parent="." unique_id=990390449 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.901909, 7.3, 0)
 mass = 1.0
 
-[node name="DirtBox19" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 7.3, 0)
+[node name="DirtBox19" parent="." unique_id=1840400814 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.65191, 7.3, 0)
 mass = 1.0
 
-[node name="DirtBox20" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 7.3, 0)
+[node name="DirtBox20" parent="." unique_id=2022457753 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70191, 7.3, 0)
 mass = 1.0
 
-[node name="DirtBox" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 7.3, 0)
+[node name="DirtBox" parent="." unique_id=632112789 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1493893, 7.3, 0)
 mass = 1.0
 
-[node name="DirtBox2" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.3, 0)
+[node name="DirtBox2" parent="." unique_id=1643702737 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7593713, 7.3, 0)
 mass = 1.0
 
-[node name="DirtBox3" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 7.3, 0)
+[node name="DirtBox3" parent="." unique_id=615732088 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.064039, 7.3, 0)
 mass = 1.0
 
-[node name="DirtBox4" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 7.3, 0)
+[node name="DirtBox4" parent="." unique_id=2025738083 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.03159, 7.3, 0)
 mass = 1.0
 
-[node name="DirtBox8" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 2.5, 0)
+[node name="DirtBox8" parent="." unique_id=27883081 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1493893, 2.5, 0)
 mass = 1.0
 
-[node name="DirtBox24" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 2.5, 0)
+[node name="DirtBox24" parent="." unique_id=1329136699 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.901909, 2.5, 0)
 mass = 1.0
 
-[node name="DirtBox25" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 2.5, 0)
+[node name="DirtBox25" parent="." unique_id=21765448 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.65191, 2.5, 0)
 mass = 1.0
 
-[node name="DirtBox26" parent="." groups=["obsatcle"] instance=ExtResource("2_kxap6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 2.5, 0)
+[node name="DirtBox26" parent="." unique_id=546370456 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70191, 2.5, 0)
 mass = 1.0
+
+[node name="DirtBox12" parent="." unique_id=742667464 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.948864, 2.5, 0)
+mass = 1.0
+
+[node name="DirtBox5" parent="." unique_id=1486407563 groups=["obsatcle"] instance=ExtResource("2_kxap6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.948864, 7.3, 0)
+mass = 1.0
+
+[node name="refill_gem" parent="." unique_id=1718754869 instance=ExtResource("1_o2fpt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.768085, 3.620493, 24.296831)

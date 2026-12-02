@@ -9,6 +9,7 @@ extends Node3D
 @export var theoScene : PackedScene 
 @export var spikeBallScene : PackedScene
 @export var longConcreteBoxScene : PackedScene
+@export var refillScene : PackedScene
 
 @export var set1 : PackedScene
 @export var set2 : PackedScene
@@ -36,6 +37,9 @@ func getStrawberry()->Strawberry:
 	
 func getTheo()->Theo:
 	return theoScene.instantiate()
+	
+func getRefill()->Refill:
+	return refillScene.instantiate()
 
 func getSpikeBall()->Spike:
 	return spikeBallScene.instantiate()

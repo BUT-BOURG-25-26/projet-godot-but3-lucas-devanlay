@@ -1,11 +1,21 @@
-extends Node3D
 class_name Refill
+extends Interactable
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	super(delta)
+
+func actOnCollision(body: Node3D)-> void:
+	if(body is Player):
+		print("colison with crystral")
+		body.refillDash()
+		hide()
+		queue_free()
+	elif(body is Spike):
+		global_position.y += INTERACTABLE_ANTI_MERG_DISPLACEMENT * 1.5
+	elif(body is BaseBox or body is DirtBox):
+		global_position.y += INTERACTABLE_ANTI_MERG_DISPLACEMENT

@@ -8,6 +8,7 @@ var turningAround : bool =false
 var gameManager : GameManager
 var deathVFX : DeathVfx = null
 var canDash : bool = true
+var dashTimer : Timer
 var dashing : bool = false
 @export var deathVFXScene : PackedScene
 var model : PlayerModel
@@ -23,6 +24,7 @@ func _ready() -> void:
 	respawnSFX= $respawn
 	dashSFX = $dash
 	jumpSFX = $jump
+	dashTimer = $dashTimer
 	model.setHairToRed()
 	SwipeDectector = get_node_or_null("SwipeDetector")
 	
@@ -58,6 +60,8 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if(turningAround):
 		turnAround()
+	if(global_position.z>=0):
+		refillDash()
 
 func speedUpRunning():
 	var model = $playerModel
@@ -138,9 +142,11 @@ func dash()->void:
 	model.setHairToBlue()
 	velocity.z = -dashStrength
 	velocity.y = 0
-	await get_tree().create_timer(0.5).timeout
-	dashing = false
-	await get_tree().create_timer(1.5).timeout
-	model.setHairToRed()
-	canDash = true
+	dashTimer.start(0.5)
 	
+func refillDash()->void:
+	canDash = true
+	model.setHairToRed()
+
+func _on_dash_timer_timeout() -> void:
+	dashing = false

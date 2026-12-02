@@ -14,8 +14,8 @@ func _ready() -> void:
 	animationPlayer = $AnimationPlayer
 	
 func _process(delta: float) -> void:
-		if(!animationPlayer.is_playing() and animationToPlay!=""):
-			animationPlayer.play(animationToPlay)
+	if(!animationPlayer.is_playing() and animationToPlay!=""):
+		animationPlayer.play(animationToPlay)
 
 func actOnCollision(body: Node3D)-> void:
 	if(body is Player):

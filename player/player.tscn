@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bui44bws5ufjk"]
+[gd_scene format=3 uid="uid://bui44bws5ufjk"]
 
 [ext_resource type="PackedScene" uid="uid://cceujylhlyecd" path="res://player/playerModel.tscn" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://cj0mnefx753nv" path="res://player/player.gd" id="2_rkbax"]
@@ -10,28 +10,32 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 
-[node name="player" type="CharacterBody3D" groups=["player"]]
+[node name="player" type="CharacterBody3D" unique_id=1173874630 groups=["player"]]
 collision_mask = 3
 script = ExtResource("2_rkbax")
 deathVFXScene = ExtResource("3_g1dw6")
 
-[node name="playerModel" parent="." instance=ExtResource("2_g1dw6")]
+[node name="playerModel" parent="." unique_id=679789831 instance=ExtResource("2_g1dw6")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1406706338]
 transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0.208369, 2.0421, -0.0659109)
 shape = SubResource("CapsuleShape3D_rkbax")
 
-[node name="DeathVfx" parent="." instance=ExtResource("3_g1dw6")]
+[node name="DeathVfx" parent="." unique_id=1705908605 instance=ExtResource("3_g1dw6")]
 
-[node name="respawn" type="AudioStreamPlayer" parent="."]
+[node name="respawn" type="AudioStreamPlayer" parent="." unique_id=1030126160]
 stream = ExtResource("4_yw30f")
 volume_db = -4.0
 
-[node name="dash" type="AudioStreamPlayer" parent="."]
+[node name="dash" type="AudioStreamPlayer" parent="." unique_id=2092020734]
 stream = ExtResource("5_qjkh3")
 
-[node name="jump" type="AudioStreamPlayer" parent="."]
+[node name="jump" type="AudioStreamPlayer" parent="." unique_id=429434150]
 stream = ExtResource("6_g6k8r")
 
-[node name="SwipeDetector" type="Node3D" parent="."]
+[node name="SwipeDetector" type="Node3D" parent="." unique_id=1716579742]
 script = ExtResource("7_boad6")
+
+[node name="dashTimer" type="Timer" parent="." unique_id=1432884704]
+
+[connection signal="timeout" from="dashTimer" to="." method="_on_dash_timer_timeout"]

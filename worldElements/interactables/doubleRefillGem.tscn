@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqu5ks5o5vko6"]
 
 [ext_resource type="PackedScene" uid="uid://t3inih883bq5" path="res://ressources/Models/Sources/refill_gem.blend" id="1_6bhi2"]
+[ext_resource type="Script" uid="uid://c8lfcamjrq7xu" path="res://worldElements/interactables/refill.gd" id="2_6cyuq"]
 
 [sub_resource type="Animation" id="Animation_hm1od"]
 length = 3.0
@@ -39,10 +40,21 @@ _data = {
 &"rotation": SubResource("Animation_1mr17")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_6cyuq"]
+size = Vector3(1.6127441, 2.470691, 1.5875366)
+
 [node name="refill_gem" unique_id=618097114 instance=ExtResource("1_6bhi2")]
+script = ExtResource("2_6cyuq")
 
 [node name="Refill" parent="." index="0"]
 visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=647953909]
 libraries/ = SubResource("AnimationLibrary_6bhi2")
+
+[node name="Area3D" type="Area3D" parent="." index="3" unique_id=1509289055]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.7091037, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=879078905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006616235, -0.19484244, 5.4955482e-05)
+shape = SubResource("BoxShape3D_6cyuq")
