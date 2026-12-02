@@ -19,5 +19,5 @@ func _process(delta: float) -> void:
 			menuAudioPlayer.play(0)
 			playingAudioPlayer.stop()
 
-func changeState():
+func changeState() -> void:
 	inMenue = !inMenue

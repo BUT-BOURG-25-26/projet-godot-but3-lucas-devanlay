@@ -1,5 +1,6 @@
 extends Node
 class_name SFXManager
+
 var respawnSFX : AudioStreamPlayer
 var dashSFX : AudioStreamPlayer
 var jumpSFX : AudioStreamPlayer
@@ -30,22 +31,22 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func playJumpSFX():
+func playJumpSFX() -> void:
 	jumpSFX.play(0)
 	
-func playRespawnSFX():
+func playRespawnSFX() -> void:
 	respawnSFX.play(0)
 	
-func playDashSFX():
+func playDashSFX()-> void:
 	dashSFX.play(0)
 	
-func playBerryCollectSFX():
+func playBerryCollectSFX()-> void:
 	berryCollectSFX.play(0)
 
-func playTheoSFX():
+func playTheoSFX()-> void:
 	theoSFX.play(0)
 	
-func playRefillGemSFX():
+func playRefillGemSFX()-> void:
 	var randomeFloat : float = randf_range(0,3)
 	if( randomeFloat < 1 ):
 		refillGem_01_SFX.play(0)
@@ -54,11 +55,11 @@ func playRefillGemSFX():
 	else:
 		refillGem_03_SFX.play(0)
 
-func playDirtBreakLongSFX():
+func playDirtBreakLongSFX()-> void:
 	dirtBreakLongSFX.play(0)
 
-func playDirtBreakShortSFX():
+func playDirtBreakShortSFX()-> void:
 	dirtBreakShortSFX.play(0)
 	
-func playSpringSFX():
+func playSpringSFX()-> void:
 	springSFX.play(0)

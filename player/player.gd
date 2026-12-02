@@ -58,11 +58,11 @@ func _process(delta: float) -> void:
 	if(global_position.z>=0):
 		refillDash()
 
-func speedUpRunning():
+func speedUpRunning()-> void:
 	model = $playerModel
 	model.speedUpRun()
 	
-func resetPlayer():
+func resetPlayer()-> void:
 	model.setHairToRed()
 	global_position = Vector3(0,0,0)
 	velocity = Vector3(0,0,0)
@@ -75,13 +75,13 @@ func resetPlayer():
 	rotate_y(PI)
 	model.show()
 	
-func kill():
+func kill() -> void:
 	deathVFX.emit()
 	model.hide() 
 	gameIsOngoing = false
 	global_position.z = 0
 	
-func setUpVFX():
+func setUpVFX()-> void:
 	if(deathVFX!=null):
 		deathVFX.free()
 	deathVFX = deathVFXScene.instantiate()

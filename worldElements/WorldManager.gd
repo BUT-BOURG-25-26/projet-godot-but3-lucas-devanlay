@@ -30,13 +30,13 @@ func _process(delta: float) -> void:
 		distanceUntilNextTile = tileSize
 		worldGeneration.deleteElementsOutideView()
 		
-func restart():
+func restart()-> void:
 	worldGeneration.clearAll()
 	distanceUntilNextTile= tileSize
 	worldGeneration.preGenerateTerraine()
 	global_position = Vector3(0,0,0)
 	
-func resetWorld():
+func resetWorld()-> void:
 	global_position = Vector3(0,0,0)
 	gameIsOngoing = 0
 	global_difficulty = 1

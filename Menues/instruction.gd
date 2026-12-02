@@ -8,16 +8,16 @@ func _process(delta: float) -> void:
 	if(!isDisplayed and shouldDisplay):
 		switchDisplay()
 
-func dissableDisplay():
+func dissableDisplay()-> void:
 	shouldDisplay = false
 	hide()
 
-func enableDisplay():
+func enableDisplay()-> void:
 	shouldDisplay = true
 	isDisplayed = true
 	show()
 
-func switchDisplay():
+func switchDisplay()-> void:
 	isDisplayed = true
 	self.show()
 	await get_tree().create_timer(1).timeout
